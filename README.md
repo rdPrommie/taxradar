@@ -1,5 +1,48 @@
 # TaxRadar
 
+## Commit Message Template
+
+When creating commits for this project, please follow the conventional commit format:
+
+```
+<type>(<scope>): <subject>
+
+<body>
+
+<footer>
+```
+
+### Commit Types
+- `feat`: A new feature
+- `fix`: A bug fix
+- `docs`: Documentation only changes
+- `style`: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)
+- `refactor`: A code change that neither fixes a bug nor adds a feature
+- `perf`: A code change that improves performance
+- `test`: Adding missing tests or correcting existing tests
+- `chore`: Changes to the build process or auxiliary tools and libraries such as documentation generation
+
+### Example Commit Messages
+```
+feat(api): add health check endpoint
+
+Adds a new health check endpoint at /api/health to monitor service status.
+
+Resolves #123
+```
+
+```
+fix(database): correct PostgreSQL connection string
+
+The database connection was failing due to incorrect URL formatting.
+```
+
+```
+docs(readme): update setup instructions
+
+Updated the README with clearer instructions for local development setup.
+```
+
 TaxRadar is a comprehensive tax tracking and calculation application designed to help individuals and businesses manage their tax obligations efficiently. This monorepo contains both the backend API (FastAPI) and frontend (React) components.
 
 ## Project Structure
