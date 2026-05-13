@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # Database service
+  db:
+    image: postgres:15
+    container_name: taxradar-db
+    environment:
+      POSTGRES_DB: taxradar
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - taxradar-network
+
+  # Backend service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: taxradar-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/taxradar
+      - API_BASE_URL=http://localhost:8000
+    depends_on:
+      - db
+    networks:
+      - taxradar-network
+
+  # Frontend service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: taxradar-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - taxradar-network
+
+volumes:
+  postgres_data:
+
+networks:
+  taxradar-network:
+    driver: bridge

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taxradar-backend"
+version = "0.1.0"
+description = "Backend API for TaxRadar application"
+authors = [
+    {name = "Daniel Ruszin", email = "daniel@ruszin.hu"}
+]
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "fastapi==0.104.1",
+    "uvicorn[standard]==0.24.0",
+    "sqlalchemy==2.0.23",
+    "pydantic-settings==2.0.3",
+    "python-dotenv==1.0.0",
+    "psycopg2-binary==2.9.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==7.4.3",
+    "pytest-cov==4.1.0",
+    "black==23.11.0",
+    "flake8==6.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-username/TaxRadar"
+Repository = "https://github.com/your-username/TaxRadar"
+Issues = "https://github.com/your-username/TaxRadar/issues"
+
+[project.scripts]
+taxradar-backend = "app.main:app"
